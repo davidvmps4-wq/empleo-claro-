@@ -6,6 +6,7 @@
 <title>EmpleoClaro</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 :root{--ind:#4f46e5;--ind-d:#3730a3;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--ok:#059669;--warn:#d97706;--bad:#dc2626}
 html,body{background:#f1f5f9;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1e293b;-webkit-tap-highlight-color:transparent}
 body{min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -15,72 +16,69 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-
 .brand b{display:block;font-size:18px;font-weight:900;line-height:1}
 .brand span{font-size:11px;color:var(--mut)}
 main{padding:16px}
-section[hidden]{display:none}
 h1{font-size:24px;font-weight:900;line-height:1.2}
+h2{font-size:15px;font-weight:800;margin-bottom:6px}
+h3{font-size:16px;font-weight:800;line-height:1.25}
 .sub{font-size:13px;color:var(--mut);margin-top:2px}
 .mut{color:var(--mut)}.sm{font-size:13px}.xs{font-size:11px}
 .ic{width:18px;height:18px;flex-shrink:0}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-top:14px}
 .card.alerta{border-color:#fecaca}
-.stack>*+*{margin-top:12px}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .row>div:first-child{min-width:0}
-h3{font-size:16px;font-weight:800;line-height:1.25}
 .ring{text-align:center;min-width:64px}
 .ring b{display:block;font-size:22px;font-weight:900;line-height:1}
 .ring span{font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
 .ring.alto b{color:var(--ok)}.ring.medio b{color:var(--warn)}.ring.bajo b{color:var(--mut)}
-.sueldo{font-size:17px;font-weight:800;margin-top:12px}
+.sueldo{font-size:18px;font-weight:800;margin-top:12px}
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;margin-top:6px}
 .t-verde{background:#ecfdf5;color:#047857}.t-rojo{background:#fee2e2;color:#b91c1c}.t-gris{background:#f1f5f9;color:#475569}
 .linea{display:flex;align-items:center;gap:8px;font-size:13px;color:#475569;margin-top:6px;flex-wrap:wrap}
 .linea.rojo{color:var(--bad);font-weight:700}
-.resp{margin-top:12px;background:#f8fafc;border-radius:12px;padding:10px 12px;font-size:13px}
-.resp b{font-weight:800}
-.bar{height:6px;background:#f1f5f9;border-radius:999px;overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;background:var(--ind);border-radius:999px}
-.bar.naranja i{background:var(--warn)}.bar.rojo i{background:var(--bad)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:14px;transition:transform .08s,background .2s;min-height:44px;padding:0 14px;font-size:14px;text-decoration:none;color:inherit;background:#fff;border:1px solid #cbd5e1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #cbd5e1;cursor:pointer;font:inherit;font-weight:700;border-radius:14px;transition:transform .08s,background .2s;min-height:44px;padding:0 14px;font-size:14px;text-decoration:none;color:inherit;background:#fff}
 .btn:active{transform:scale(.97)}
 .btn:disabled{background:#cbd5e1;color:#475569;border-color:transparent;cursor:not-allowed}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn-main{width:100%;height:52px;margin-top:14px;background:var(--ind);color:#fff;border-color:transparent;font-size:16px}
-.btn-main:hover{background:var(--ind-d)}
 .btn-sm{min-height:38px;font-size:13px}
 .btn-verde{background:var(--ok);color:#fff;border-color:transparent}
 .btn-rojo{background:var(--bad);color:#fff;border-color:transparent}
 .btn-oscuro{background:#1e293b;color:#fff;border-color:transparent}
 .btn-wa{background:#16a34a;color:#fff;border-color:transparent}
-.btn-dash{border:2px dashed #a5b4fc;color:var(--ind-d);background:transparent;width:100%;height:50px;margin-top:16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.btn-dash{border:2px dashed #a5b4fc;color:var(--ind-d);background:transparent;width:100%;height:50px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.grid2f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .del{width:100%;margin-top:12px;background:none;border:0;color:var(--bad);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .search{position:relative;margin-top:14px}
-.search input{width:100%;height:50px;border-radius:14px;border:1px solid #cbd5e1;background:#fff;padding:0 46px 0 46px;font:inherit;font-size:16px;outline:none}
-.search input:focus{border-color:var(--ind);box-shadow:0 0 0 3px #e0e7ff}
+.search input{width:100%;height:50px;border-radius:14px;border:1px solid #cbd5e1;background:#fff;padding:0 46px;font:inherit;font-size:16px;outline:none}
+.search input:focus,.form input:focus,.form select:focus,textarea:focus,.sel:focus{border-color:var(--ind);box-shadow:0 0 0 3px #e0e7ff}
 .search>.ic{position:absolute;left:15px;top:16px;color:#94a3b8}
 .clr{position:absolute;right:6px;top:6px;width:38px;height:38px;border:0;background:none;color:#94a3b8;cursor:pointer;border-radius:10px}
-.clr[hidden]{display:none}
 .bolsas{margin-top:14px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:18px;padding:14px}
 .bolsas h4{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#312e81}
-.bolsas p{font-size:12px;color:#3730a3;margin:6px 0 10px}
+.bolsas p.txt{font-size:12px;color:#3730a3;margin:6px 0 8px}
 .bolsas .grid2 .btn{background:#fff;color:var(--ind-d);border-color:transparent;justify-content:space-between}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.ventana{display:flex;gap:6px;margin-top:8px}
+.ventana .btn{min-height:32px;font-size:12px;flex:1}
+.nota{font-size:11px;color:#3730a3;margin-top:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}
 .chip{flex-shrink:0;border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:999px;padding:0 14px;min-height:36px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.estado{font-size:12px;color:var(--mut);margin-top:10px;min-height:16px}
-.lista{margin-top:12px;display:flex;flex-direction:column;gap:12px}
-.det{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
-.det[hidden]{display:none}
-.det .lab{display:flex;justify-content:space-between;font-size:12px;color:#475569}
+.lista{margin-top:4px;display:flex;flex-direction:column;gap:12px}
 .form{display:flex;flex-direction:column;gap:12px}
 .form label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
-.form input,.form select,textarea,.sel{width:100%;border:1px solid #cbd5e1;border-radius:12px;background:#fff;padding:12px 14px;font:inherit;font-size:16px;outline:none}
-.form input:focus,.form select:focus,textarea:focus,.sel:focus{border-color:var(--ind);box-shadow:0 0 0 3px #e0e7ff}
-textarea{font-size:14px;resize:vertical;margin-top:10px}
-.grid2f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form input,.form select,.form textarea,textarea,.sel{width:100%;border:1px solid #cbd5e1;border-radius:12px;background:#fff;padding:12px 14px;font:inherit;font-size:16px;outline:none}
+textarea{font-size:14px;resize:vertical;padding:10px 12px}
+.pres{display:flex;flex-wrap:wrap;gap:8px}
+.pres label{display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;background:#f1f5f9;padding:8px 10px;border-radius:10px;margin:0}
 .pct{margin-top:10px}
-.pct div{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:4px}
+.pct div.l{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:4px}
+.bar{height:6px;background:#f1f5f9;border-radius:999px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--ind);border-radius:999px}
+.bar.naranja i{background:var(--warn)}.bar.rojo i{background:var(--bad)}
 .pct .bar{height:8px}
+.resp{margin-top:12px;background:#f8fafc;border-radius:12px;padding:10px 12px;font-size:13px}
 .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
 .stat b{display:block;font-size:20px;font-weight:900}
@@ -90,6 +88,7 @@ textarea{font-size:14px;resize:vertical;margin-top:10px}
 .nodo{display:flex;flex-direction:column;align-items:center}
 .punto{width:24px;height:24px;border-radius:50%;background:#e2e8f0;color:#94a3b8;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
 .punto.ok{background:var(--ok);color:#fff}
+.punto .ic{width:14px;height:14px}
 .linea-v{width:2px;flex:1;min-height:14px;background:#e2e8f0}
 .linea-v.ok{background:#6ee7b7}
 .paso{padding-bottom:14px}
@@ -99,28 +98,41 @@ textarea{font-size:14px;resize:vertical;margin-top:10px}
 .estado-tag{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
 .e-azul{background:#dbeafe;color:#1d4ed8}.e-ambar{background:#fef3c7;color:#b45309}.e-rojo{background:#fee2e2;color:#b91c1c}.e-verde{background:#d1fae5;color:#047857}.e-gris{background:#e2e8f0;color:#334155}
 .aviso{margin-top:12px;font-size:12px;padding:10px 12px;border-radius:12px;background:#fef2f2;color:#991b1b;display:flex;gap:8px}
+.aviso.amarillo{background:#fffbeb;color:#92400e}
 .motivo{margin-top:12px;font-size:13px;background:#f8fafc;border-radius:12px;padding:10px 12px}
 .timer{font-size:12px;color:#475569;display:flex;align-items:center;gap:6px;margin-top:12px}
 .demo{margin-top:12px;border-top:1px dashed #cbd5e1;padding-top:10px;display:flex;flex-direction:column;gap:6px}
 .demo small{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8}
 .demo .btn{min-height:34px;font-size:12px;font-weight:600}
 .seg-box{margin-top:12px}
-.vacio{text-align:center;padding:40px 10px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:12px}
+.vacio{text-align:center;padding:36px 10px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px}
 .cvbox{display:flex;align-items:center;gap:12px;background:#f8fafc;border-radius:14px;padding:12px;margin-top:12px}
 .cvbox>div{min-width:0}
 .cvbox b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cvgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
 .cvgrid .btn{font-size:12px;padding:0 6px;min-height:40px}
 .warn-box{margin-top:12px;font-size:12px;background:#fffbeb;color:#92400e;padding:10px;border-radius:12px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;padding:9px 0;border-bottom:1px solid #f1f5f9;font-weight:600}
+.chk input{width:18px;height:18px;accent-color:var(--ind)}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:30}
 nav button{position:relative;border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:#94a3b8;padding:10px 0 12px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
 nav button.on{color:var(--ind)}
 nav .ic{width:24px;height:24px}
 .badge{position:absolute;top:6px;left:calc(50% + 10px);background:var(--ind);color:#fff;border-radius:999px;font-size:10px;padding:1px 6px}
-.badge[hidden]{display:none}
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px;display:flex;flex-direction:column;gap:10px}
+.sheet .btn{width:100%}
 #toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:90%;max-width:400px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;text-align:center;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-#toast[hidden]{display:none}
 #errBox{position:fixed;left:8px;right:8px;bottom:90px;z-index:99;background:#7f1d1d;color:#fff;padding:12px;border-radius:12px;font-size:13px;white-space:pre-wrap;display:none}
+#cvPrint{display:none}
+@media print{
+  body>*:not(#cvPrint){display:none!important}
+  body{background:#fff;padding:0}
+  #cvPrint{display:block;color:#000;padding:28px;font-family:Arial,sans-serif;font-size:13px;line-height:1.45}
+  #cvPrint h1{font-size:24px;margin-bottom:2px}
+  #cvPrint h2{font-size:14px;border-bottom:1px solid #999;margin:14px 0 6px;padding-bottom:2px;text-transform:uppercase}
+  #cvPrint ul{margin-left:18px}
+}
 </style>
 </head>
 <body>
@@ -133,141 +145,164 @@ nav .ic{width:24px;height:24px}
   <main>
     <!-- EXPLORAR -->
     <section id="v-explorar">
-      <h1>Vacantes para ti</h1>
-      <p class="sub" id="subExplorar">Ordenadas por compatibilidad real</p>
+      <h1>Vacantes en tu zona</h1>
+      <p class="sub" id="subExplorar"></p>
 
       <div class="search">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="q" type="search" enterkeyhint="search" placeholder="Puesto, empresa, ciudad o habilidad" autocomplete="off">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" enterkeyhint="search" placeholder="Puesto, empresa, municipio o parque industrial" autocomplete="off" list="zonas">
         <button id="clr" class="clr" data-act="limpiar" aria-label="Limpiar búsqueda" hidden>
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
       <div class="bolsas">
-        <h4>
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-          Búsqueda rápida en bolsas activas
-        </h4>
-        <p id="bolsasTxt"></p>
-        <div class="grid2" id="bolsas-links"></div>
+        <h4><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+          Búsqueda rápida en bolsas de México</h4>
+        <p class="txt" id="bolsasTxt"></p>
+        <div class="ventana">
+          <button class="btn btn-sm" data-act="ventana" data-v="24">Últimas 24 h</button>
+          <button class="btn btn-sm" data-act="ventana" data-v="72">Últimas 72 h</button>
+        </div>
+        <div class="grid2" id="bolsasLinks"></div>
+        <p class="nota" id="bolsasNota"></p>
       </div>
 
       <div class="chips">
-        <button class="chip" data-act="tipo" data-v="todas">Todas</button>
-        <button class="chip" data-act="tipo" data-v="vivas">En vivo</button>
-        <button class="chip" data-act="tipo" data-v="locales">Locales</button>
-        <button class="chip" data-act="filtro" data-f="verif">Solo verificadas</button>
-        <button class="chip" data-act="filtro" data-f="viejas">Ocultar +48 h</button>
+        <button class="chip" data-act="filtro" data-f="todas">Todas</button>
+        <button class="chip" data-act="filtro" data-f="transporte">Con transporte</button>
+        <button class="chip" data-act="filtro" data-f="comedor">Con comedor</button>
+        <button class="chip" data-act="filtro" data-f="vales">Con vales</button>
+        <button class="chip" data-act="filtro" data-f="fijo">Turno fijo</button>
       </div>
-      <p class="estado" id="estadoVivas"></p>
 
       <div class="lista" id="resultados"></div>
 
-      <button class="btn btn-dash" data-act="vac-form">+ Agregar vacante manual</button>
-      <div class="card" id="formVac" hidden style="margin-top:12px">
+      <button class="btn btn-dash" data-act="vac-form">+ Guardar vacante</button>
+      <div class="card" id="formVac" hidden>
         <div class="form">
-          <div><label>Puesto</label><input id="v-titulo" placeholder="Ej. Cajero"></div>
+          <div><label>Puesto</label><input id="v-titulo" placeholder="Ej. Operador de producción"></div>
           <div><label>Empresa</label><input id="v-empresa"></div>
-          <div><label>Ciudad</label><input id="v-ciudad" list="zonas" placeholder="Ej. Monterrey"></div>
-          <div><label>Colonia o zona</label><input id="v-colonia"></div>
+          <div><label>Municipio</label><input id="v-ubicacion" list="zonas" placeholder="Ej. Apodaca"></div>
+          <div><label>Parque industrial o colonia</label><input id="v-parque" placeholder="Ej. Parque Industrial Finsa"></div>
           <div class="grid2f">
-            <div><label>Sueldo mín. (MXN)</label><input id="v-min" type="number" min="0"></div>
-            <div><label>Sueldo máx. (MXN)</label><input id="v-max" type="number" min="0"></div>
+            <div><label>Sueldo neto (MXN)</label><input id="v-sueldo" type="number" min="0"></div>
+            <div><label>Esquema de pago</label>
+              <select id="v-esquema"><option>Semanal</option><option>Catorcenal</option><option selected>Quincenal</option></select>
+            </div>
           </div>
-          <div class="grid2f">
-            <div><label>Años exp. req.</label><input id="v-exp" type="number" min="0" value="0"></div>
-            <div><label>Lugares</label><input id="v-cupo" type="number" min="1" value="10"></div>
+          <div><label>Turno</label>
+            <select id="v-turno"><option>Fijo día</option><option>Fijo tarde</option><option>Nocturno</option><option>Rotativo</option></select>
           </div>
-          <div><label>Estudios</label>
-            <select id="v-estudios"><option>Secundaria</option><option selected>Preparatoria</option><option>Técnico</option><option>Licenciatura</option><option>Maestría</option></select>
+          <div><label>Prestaciones</label>
+            <div class="pres">
+              <label><input type="checkbox" data-pres="Transporte"> Transporte</label>
+              <label><input type="checkbox" data-pres="Comedor"> Comedor</label>
+              <label><input type="checkbox" data-pres="Vales"> Vales</label>
+              <label><input type="checkbox" data-pres="Fondo de ahorro"> Fondo de ahorro</label>
+            </div>
           </div>
-          <div><label>Habilidades (separadas por coma)</label><input id="v-hab" placeholder="Excel, CRM"></div>
+          <div><label>WhatsApp del reclutador (10 dígitos)</label><input id="v-telefono" type="tel" inputmode="numeric" placeholder="81 1234 5678"></div>
+          <div><label>Correo del reclutador (opcional)</label><input id="v-correo" type="email"></div>
+          <div><label>Enlace de la oferta (opcional)</label><input id="v-enlace" type="url" placeholder="https://"></div>
           <button class="btn btn-main" style="margin-top:0" data-act="vac-guardar">Guardar vacante</button>
         </div>
       </div>
       <datalist id="zonas"></datalist>
     </section>
 
-    <!-- RASTREO -->
+    <!-- POSTULACIONES -->
     <section id="v-rastreo" hidden>
       <h1>Mis postulaciones</h1>
       <p class="sub">Cada paso con fecha y hora. Nada de silencio.</p>
       <div class="resumen" id="resumen"></div>
       <div class="lista" id="listaApps"></div>
+
+      <div class="card">
+        <h2>Checklist de papelería para entrevista</h2>
+        <p class="xs mut">Marca lo que ya tienes listo. Se guarda en tu dispositivo.</p>
+        <div id="checklist" style="margin-top:6px"></div>
+      </div>
+
+      <div class="aviso amarillo" style="margin-top:14px">
+        Nunca pagues por una vacante ni des tu NIP, contraseñas o datos bancarios antes de una entrevista formal.
+      </div>
     </section>
 
     <!-- PERFIL -->
     <section id="v-perfil" hidden>
-      <h1>Perfil Express</h1>
+      <h1>Mi Perfil</h1>
       <p class="sub">Lo que completes se guarda solo en este dispositivo.</p>
       <div class="pct">
-        <div><span>Perfil completo</span><span id="pctTxt">0%</span></div>
+        <div class="l"><span>Perfil completo</span><span id="pctTxt">0%</span></div>
         <div class="bar"><i id="pctBar" style="width:0%"></i></div>
       </div>
 
-      <div class="card" style="margin-top:14px">
+      <div class="card">
         <div class="form">
-          <div><label>Puesto deseado</label><input data-campo="puesto" placeholder="Ej. Auxiliar administrativo"></div>
+          <div><label>Nombre completo</label><input data-campo="nombre"></div>
+          <div class="grid2f">
+            <div><label>Teléfono / WhatsApp</label><input data-campo="telefono" type="tel"></div>
+            <div><label>Correo</label><input data-campo="correo" type="email"></div>
+          </div>
+          <div><label>Puesto deseado</label><input data-campo="puesto" placeholder="Ej. Auxiliar de almacén"></div>
           <div class="grid2f">
             <div><label>Años de experiencia</label><input data-campo="anos" type="number" min="0"></div>
-            <div><label>Sueldo mínimo (MXN)</label><input data-campo="expectativa" type="number" min="0"></div>
+            <div><label>Estudios</label>
+              <select data-campo="estudios"><option>Secundaria</option><option>Preparatoria</option><option>Técnico</option><option>Licenciatura</option><option>Maestría</option></select>
+            </div>
           </div>
-          <div><label>Nivel de estudios</label>
-            <select data-campo="estudios"><option>Secundaria</option><option>Preparatoria</option><option>Técnico</option><option>Licenciatura</option><option>Maestría</option></select>
-          </div>
-          <div><label>Habilidades clave</label><input data-campo="habilidades" placeholder="Excel, atención al cliente, CRM"></div>
-          <div><label>Zona de trabajo (municipio o ciudad)</label><input data-campo="municipio" list="zonas" placeholder="Ej. Monterrey"></div>
-          <div><label>Distancia máxima: <b id="kmTxt">30</b> km</label><input data-campo="maxKm" type="range" min="5" max="150" step="5" style="width:100%;accent-color:#4f46e5"></div>
+          <div><label>Habilidades clave (separadas por coma)</label><input data-campo="habilidades" placeholder="Montacargas, Excel, atención al cliente"></div>
+          <div><label>Municipio donde vives o quieres trabajar</label><input data-campo="municipio" list="zonas" placeholder="Ej. Santa Catarina"></div>
+          <div><label>Experiencia laboral (empresa, puesto, años)</label><textarea data-campo="experiencia" rows="4" placeholder="Ej. Logística Sierra, auxiliar de almacén, 2 años"></textarea></div>
         </div>
       </div>
 
-      <div class="card" style="margin-top:14px">
+      <div class="card">
         <div class="row"><h3>Mi Currículum (CV)</h3>
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h5"/></svg>
         </div>
         <div id="cvCard"></div>
+        <button class="btn btn-main" style="margin-top:12px;background:#1e293b" data-act="cv-rapido">Crear CV rápido para imprimir / PDF</button>
+        <p class="xs mut" style="margin-top:8px">Se abre el diálogo de impresión del navegador. Elige “Guardar como PDF”.</p>
       </div>
     </section>
   </main>
 
   <nav>
-    <button data-act="tab" data-v="explorar">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Explorar
-    </button>
-    <button data-act="tab" data-v="rastreo">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l2 2"/><path d="M10 2h4"/></svg>Postulaciones
-      <span class="badge" id="badge" hidden>0</span>
-    </button>
-    <button data-act="tab" data-v="perfil">
-      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mi Perfil
-    </button>
+    <button data-act="tab" data-v="explorar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Explorar</button>
+    <button data-act="tab" data-v="rastreo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="14" r="8"/><path d="M12 10v4l2 2"/><path d="M10 2h4"/></svg>Postulaciones<span class="badge" id="badge" hidden>0</span></button>
+    <button data-act="tab" data-v="perfil"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mi Perfil</button>
   </nav>
 
+  <div id="modal" hidden></div>
   <div id="toast" hidden></div>
   <input type="file" id="cvInput" accept=".pdf,.doc,.docx" hidden>
   <div id="errBox"></div>
 </div>
+<div id="cvPrint"></div>
 
 <script>
-/* ===== 0. Manejo de errores visibles (nunca pantalla en blanco) ===== */
+/* ===== 0. Errores visibles, nunca pantalla en blanco ===== */
 function mostrarError(msg){
   const b=document.getElementById("errBox");
-  if(!b) return;
+  if(!b)return;
   b.style.display="block";
   b.textContent="Error: "+msg+"\nRecarga la página. Si persiste, revisa la consola.";
 }
-window.onerror=function(msg,src,line){ mostrarError(msg+" (línea "+line+")"); return true; };
-window.addEventListener("unhandledrejection",e=>mostrarError(String(e.reason&&e.reason.message||e.reason)));
+window.onerror=function(msg,src,line){mostrarError(msg+" (línea "+line+")");return true;};
+window.addEventListener("unhandledrejection",e=>mostrarError(String((e.reason&&e.reason.message)||e.reason)));
 
-try {
+try{
 /* ===== 1. Constantes y utilidades ===== */
 const $=s=>document.querySelector(s);
 const KEY={perfil:"empleoclaro_perfil",cv:"empleoclaro_cv",vacantes:"empleoclaro_vacantes",postulaciones:"empleoclaro_postulaciones"};
-const H=3600000, SLA=72*H, MAX_CV=2.5*1024*1024, CACHE_MS=10*60000;
+const H=3600000, SLA=72*H, MAX_CV=2.5*1024*1024;
 const NIVELES=["Secundaria","Preparatoria","Técnico","Licenciatura","Maestría"];
-const ZONAS={"Monterrey":[25.6866,-100.3161],"Guadalajara":[20.6597,-103.3496],"Ciudad de México":[19.4326,-99.1332],"Querétaro":[20.5888,-100.3899],"Puebla":[19.0414,-98.2063],"Toluca":[19.2826,-99.6557]};
-const PERFIL0={puesto:"",anos:0,estudios:"Preparatoria",habilidades:"",expectativa:0,municipio:"",maxKm:30};
+const MUNIS=["Monterrey","Apodaca","Santa Catarina","San Nicolás de los Garza","Escobedo","Guadalupe","San Pedro Garza García","García","Juárez","Cadereyta"];
+const ESQUEMA_TXT={"Semanal":"por semana","Catorcenal":"cada 14 días","Quincenal":"cada quincena"};
+const CHECK=[["ine","INE vigente (ambos lados)"],["curp","CURP (formato actualizado)"],["nss","Número de Seguridad Social (NSS)"],["fiscal","Constancia de Situación Fiscal (SAT)"],["cartas","Cartas de recomendación (2)"],["domicilio","Comprobante de domicilio (máx. 3 meses)"],["estudios","Certificado o constancia de estudios"],["clabe","Estado de cuenta o CLABE interbancaria"]];
+const PERFIL0={nombre:"",telefono:"",correo:"",puesto:"",anos:0,estudios:"Preparatoria",habilidades:"",municipio:"",experiencia:"",checklist:{}};
 
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -276,22 +311,15 @@ const money=n=>new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",ma
 const fmtF=ms=>ms?new Date(ms).toLocaleString("es-MX",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
 const hace=(ms,now)=>{const h=(now-ms)/H;if(h<1)return"hace menos de 1 h";if(h<24)return`hace ${Math.floor(h)} h`;const d=Math.floor(h/24);return`hace ${d} ${d===1?"día":"días"}`;};
 const restante=ms=>{let t=Math.max(0,ms);const d=Math.floor(t/(24*H));t-=d*24*H;const h=Math.floor(t/H);t-=h*H;return`${d}d ${h}h ${Math.floor(t/60000)}m`;};
-const fechaMs=v=>{
-  if(v==null||v==="")return Date.now();
-  if(typeof v==="number")return v<1e12?v*1000:v;
-  const p=Date.parse(String(v).replace(" ","T"));
-  return isNaN(p)?Date.now():p;
-};
-const conTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("tiempo agotado")),ms))]);
-
+const waNum=t=>{let d=String(t||"").replace(/\D/g,"");if(d.length===10)d="52"+d;return d.length>=12?d:"";};
+const enlaceOk=u=>{u=String(u||"").trim();if(!u)return"";return/^https?:\/\//i.test(u)?u:"https://"+u;};
 const lget=(k,fb)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):fb;}catch(e){return fb;}};
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){toast("Sin espacio en el navegador para guardar");return false;}};
 
 let toastT;
-function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800);}
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200);}
 
 const ICON={
-  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   mapPin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
@@ -307,297 +335,283 @@ const ICON={
   download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
   refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
   trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
-  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  zap:'<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
 };
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||""}</svg>`;
 
-/* ===== 2. Zonas y compatibilidad ===== */
-const resolverZona=t=>{
-  const n=norm(t);
-  if(!n)return null;
-  if(/\bcdmx\b/.test(n))return"Ciudad de México";
-  return Object.keys(ZONAS).find(z=>n.includes(norm(z))||norm(z).includes(n))||null;
-};
-const kmEntre=(a,b)=>{
-  const R=6371,r=x=>x*Math.PI/180;
-  const dLat=r(b[0]-a[0]),dLon=r(b[1]-a[1]);
-  const h=Math.sin(dLat/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLon/2)**2;
-  return 2*R*Math.asin(Math.sqrt(h))*1.25;
-};
-const distancia=(zUser,zJob)=>{
-  const a=resolverZona(zUser),b=resolverZona(zJob);
-  if(a&&b)return a===b?0:kmEntre(ZONAS[a],ZONAS[b]);
-  if(norm(zUser)&&norm(zUser)===norm(zJob))return 0;
-  return null;
-};
-function calc(j,p){
-  const pt=norm(p.puesto).split(/\s+/).filter(w=>w.length>2);
-  const tit=norm(j.titulo);
-  const puesto=pt.length?Math.round(100*pt.filter(w=>tit.includes(w)).length/pt.length):50;
-  const anos=Number(p.anos)||0;
-  const exp=j.expMin==null?70:(!j.expMin||anos>=j.expMin?100:Math.round(100*anos/j.expMin));
-  const ei=NIVELES.indexOf(p.estudios), ri=NIVELES.indexOf(j.estudios);
-  const est=(!j.estudios||ri<0)?70:(ei>=ri?100:Math.round(100*(ei+1)/(ri+1)));
-  const hs=(p.habilidades||"").split(",").map(norm).map(s=>s.trim()).filter(Boolean);
-  const jh=(j.habilidades||[]).map(norm).filter(Boolean);
-  const hab=!jh.length?50:!hs.length?0:Math.round(100*jh.filter(h=>hs.some(u=>h.includes(u)||u.includes(h))).length/jh.length);
-  const d=j.remoto?null:distancia(p.municipio,j.ciudad);
-  const max=Number(p.maxKm)||0;
-  let zona;
-  if(j.remoto)zona=90;
-  else if(d===null)zona=40;
-  else zona=d<=max?100:Math.max(0,Math.round(100-(d-max)*3));
-  const total=Math.round(puesto*.25+exp*.25+est*.15+hab*.10+zona*.25);
-  return{total,puesto,exp,est,hab,zona,d};
-}
-
-/* ===== 3. Datos ===== */
+/* ===== 2. Datos de ejemplo (ficticios, para probar) ===== */
 function seed(){
   const B=Date.now();
   const base=[
-    {id:"j1",titulo:"Auxiliar administrativo",empresa:"Grupo Norte Logística",ciudad:"Monterrey",colonia:"Col. Centro",salarioMin:11500,salarioMax:13000,extra:"Prestaciones de ley + vales",expMin:1,estudios:"Preparatoria",habilidades:["Excel","Atención al cliente","Captura de datos"],cupoTotal:15,postulados:3,respuesta:94,tiempoHoras:18,verificada:true,penal:0,h:4},
-    {id:"j2",titulo:"Operador de almacén",empresa:"Distribuidora del Oeste",ciudad:"Guadalajara",colonia:"Zapopan",salarioMin:9800,salarioMax:11200,extra:"Turno rotativo",expMin:0,estudios:"Secundaria",habilidades:["Montacargas","Inventarios"],cupoTotal:10,postulados:8,respuesta:61,tiempoHoras:52,verificada:false,penal:1,h:60},
-    {id:"j3",titulo:"Analista de cobranza",empresa:"Financiera Confía",ciudad:"Ciudad de México",colonia:"Benito Juárez",salarioMin:14000,salarioMax:16500,extra:"Bono por meta",expMin:2,estudios:"Licenciatura",habilidades:["Excel","Negociación","CRM"],cupoTotal:20,postulados:5,respuesta:88,tiempoHoras:26,verificada:true,penal:0,h:12},
-    {id:"j4",titulo:"Ejecutivo de ventas",empresa:"Autos Bajío",ciudad:"Querétaro",colonia:"Zona Industrial",salarioMin:12000,salarioMax:18000,extra:"Base + comisiones",expMin:1,estudios:"Preparatoria",habilidades:["Ventas","Atención al cliente","CRM"],cupoTotal:12,postulados:7,respuesta:45,tiempoHoras:70,verificada:false,penal:2,h:6},
-    {id:"j5",titulo:"Desarrollador frontend junior",empresa:"TechPuebla Labs",ciudad:"Puebla",colonia:"Angelópolis",salarioMin:18000,salarioMax:22000,extra:"Esquema híbrido",expMin:1,estudios:"Licenciatura",habilidades:["JavaScript","React","Git"],cupoTotal:12,postulados:2,respuesta:97,tiempoHoras:12,verificada:true,penal:0,h:1},
-    {id:"j6",titulo:"Técnico de mantenimiento",empresa:"Industrias Toluca SA",ciudad:"Toluca",colonia:"Parque Industrial",salarioMin:10500,salarioMax:12500,extra:"Horas extra pagadas",expMin:2,estudios:"Técnico",habilidades:["Electricidad","Mantenimiento industrial"],cupoTotal:6,postulados:4,respuesta:76,tiempoHoras:30,verificada:true,penal:0,h:30},
+    {id:"e1",titulo:"Operador de producción",empresa:"Plásticos del Norte (ejemplo)",ubicacion:"Apodaca",parque:"Parque Industrial Finsa",sueldoNeto:1450,esquema:"Semanal",turno:"Fijo día",prestaciones:["Transporte","Comedor","Fondo de ahorro"],habilidades:["Manejo de máquina","Trabajo en equipo"],expMin:0,cupoTotal:12,postulados:4,verificada:false,h:5},
+    {id:"e2",titulo:"Auxiliar de almacén",empresa:"Logística Sierra Madre (ejemplo)",ubicacion:"Santa Catarina",parque:"Zona industrial Santa Catarina",sueldoNeto:3200,esquema:"Quincenal",turno:"Rotativo",prestaciones:["Vales","Comedor"],habilidades:["Montacargas","Inventarios","Excel básico"],expMin:1,cupoTotal:8,postulados:2,verificada:true,h:20},
+    {id:"e3",titulo:"Supervisor de turno nocturno",empresa:"Ensambles Industriales MTY (ejemplo)",ubicacion:"Escobedo",parque:"Parque Industrial Escobedo",sueldoNeto:6400,esquema:"Catorcenal",turno:"Nocturno",prestaciones:["Transporte","Vales","Fondo de ahorro"],habilidades:["Supervisión","Liderazgo","Producción"],expMin:2,cupoTotal:4,postulados:1,verificada:true,h:44},
+    {id:"e4",titulo:"Ayudante general",empresa:"Constructora del Valle (ejemplo)",ubicacion:"Guadalupe",parque:"Col. Vista Hermosa",sueldoNeto:1300,esquema:"Semanal",turno:"Fijo día",prestaciones:["Comedor"],habilidades:["Carga y descarga","Limpieza"],expMin:0,cupoTotal:15,postulados:9,verificada:false,h:70},
+    {id:"e5",titulo:"Auxiliar administrativo",empresa:"Grupo Comercial Regio (ejemplo)",ubicacion:"Monterrey",parque:"Centro",sueldoNeto:3000,esquema:"Quincenal",turno:"Fijo día",prestaciones:["Vales"],habilidades:["Excel","Captura de datos","Atención al cliente"],expMin:1,cupoTotal:6,postulados:3,verificada:false,h:8},
   ];
-  return base.map(({h,...j})=>({...j,publicadaEn:B-h*H,origen:"local",vivo:false}));
+  return base.map(({h,...j})=>({...j,publicadaEn:B-h*H,origen:"ejemplo",telefono:"",correo:"",enlace:""}));
 }
 
 const S={
   tab:"explorar",
   perfil:Object.assign({},PERFIL0,lget(KEY.perfil,{})),
-  vacantes:lget(KEY.vacantes,null)||seed(),
+  vacantes:[],
   apps:lget(KEY.postulaciones,[]),
   cv:lget(KEY.cv,null),
-  vivas:[],vivasEstado:"",vivasTs:0,
-  busqueda:"",tipo:"todas",soloVerif:false,ocultarViejas:false,
-  seg:{},confirmQuitar:false,now:Date.now()
+  busqueda:"",ventana:24,filtro:"todas",
+  modal:null,seg:{},confirmQuitar:false,now:Date.now()
 };
-if(!localStorage.getItem(KEY.vacantes)) lset(KEY.vacantes,S.vacantes);
+S.perfil.checklist=Object.assign({},S.perfil.checklist||{});
+(function(){
+  let v=lget(KEY.vacantes,null);
+  if(!Array.isArray(v)||!v.length||v[0].ubicacion===undefined)v=seed();
+  S.vacantes=v;lset(KEY.vacantes,v);
+})();
 
-const todas=()=>{
-  const vistos=new Set();
-  return [...S.vacantes,...S.vivas].filter(j=>{if(vistos.has(j.id))return false;vistos.add(j.id);return true;});
-};
 const vencida=(a,now)=>!a.cvAbierto&&!a.evaluacion&&!a.decision&&now-a.fecha>SLA;
 
-/* ===== 4. Conexión a bolsas públicas (sin API key) ===== */
-const FUENTES=[
-  {n:"Arbeitnow",url:"https://www.arbeitnow.com/api/job-board-api",map:d=>(d.data||[]).slice(0,30).map(x=>({
-    id:"an-"+x.slug,titulo:x.title,empresa:x.company_name,ciudad:x.location||"Remoto",remoto:!!x.remote,
-    habilidades:(x.tags||[]).slice(0,4),publicadaEn:fechaMs(x.created_at),url:x.url,fuente:"Arbeitnow"}))},
-  {n:"Remotive",url:"https://remotive.com/api/remote-jobs?limit=30",map:d=>(d.jobs||[]).map(x=>({
-    id:"rm-"+x.id,titulo:x.title,empresa:x.company_name,ciudad:x.candidate_required_location||"Remoto",remoto:true,
-    habilidades:[x.category].filter(Boolean),publicadaEn:fechaMs(x.publication_date),url:x.url,fuente:"Remotive",sueldoTxt:x.salary||""}))},
-  {n:"The Muse",url:"https://www.themuse.com/api/public/jobs?page=0&descending=true",map:d=>(d.results||[]).map(x=>({
-    id:"tm-"+x.id,titulo:x.name,empresa:(x.company&&x.company.name)||"Sin dato",
-    ciudad:(x.locations||[]).map(l=>l.name).join(" / ")||"Sin dato",
-    remoto:/flexible|remote/i.test(JSON.stringify(x.locations||[])),
-    habilidades:(x.categories||[]).map(c=>c.name).slice(0,4),publicadaEn:fechaMs(x.publication_date),
-    url:(x.refs&&x.refs.landing_page&&x.refs.landing_page.href)||"",fuente:"The Muse"}))},
-  {n:"Jobicy",url:"https://jobicy.com/api/v2/remote-jobs?count=30",map:d=>(d.jobs||[]).map(x=>({
-    id:"jb-"+x.id,titulo:x.jobTitle,empresa:x.companyName,ciudad:x.jobGeo||"Remoto",remoto:true,
-    habilidades:[x.jobLevel].filter(Boolean),publicadaEn:fechaMs(x.pubDate),url:x.url,fuente:"Jobicy",
-    sueldoTxt:x.annualSalaryMin?`${x.salaryCurrency||"USD"} ${x.annualSalaryMin}–${x.annualSalaryMax} / año`:""}))},
-];
+/* ===== 3. Compatibilidad ===== */
+function calc(j,p){
+  const pal=norm(p.puesto).split(/\s+/).filter(w=>w.length>2);
+  const tit=norm(j.titulo);
+  const puesto=pal.length?Math.round(100*pal.filter(w=>tit.includes(w)).length/pal.length):50;
+  const zm=norm(p.municipio);
+  const zona=!zm?50:(norm(j.ubicacion).includes(zm)?100:40);
+  const anos=Number(p.anos)||0;
+  const exp=!j.expMin||anos>=j.expMin?100:Math.round(100*anos/j.expMin);
+  return{total:Math.round(puesto*.5+zona*.3+exp*.2),puesto,zona,exp};
+}
 
-let cargando=null;
-async function cargarVivas(forzar){
-  if(!forzar&&S.vivas.length&&Date.now()-S.vivasTs<CACHE_MS)return;
-  if(cargando)return cargando;
-  S.vivasEstado="Buscando en bolsas públicas…";renderEstado();
-  cargando=(async()=>{
-    const res=await Promise.allSettled(FUENTES.map(f=>
-      conTimeout(fetch(f.url,{headers:{Accept:"application/json"}}).then(r=>{
-        if(!r.ok)throw new Error("HTTP "+r.status);return r.json();
-      }).then(f.map),9000)
-    ));
-    const acc=[],ok=[],fallos=[];
-    res.forEach((r,i)=>{
-      if(r.status==="fulfilled"){
-        ok.push(`${FUENTES[i].n} (${r.value.length})`);
-        r.value.forEach(j=>acc.push(Object.assign({origen:"vivo",vivo:true,estudios:null,expMin:null,salarioMin:0,salarioMax:0},j)));
-      }else fallos.push(FUENTES[i].n);
-    });
-    S.vivas=acc;S.vivasTs=Date.now();
-    S.vivasEstado=(ok.length?"En vivo: "+ok.join(", "):"Sin conexión en vivo")+(fallos.length?`. No disponibles: ${fallos.join(", ")}.`:".");
-  })().catch(e=>{S.vivasEstado="No se pudo consultar las bolsas en vivo ("+e.message+")";}).finally(()=>{cargando=null;renderEstado();renderResultados();});
-  return cargando;
+/* ===== 4. Bolsas de México (búsqueda por URL) ===== */
+function linksMX(term,ciudad,h){
+  const q=encodeURIComponent(term),c=encodeURIComponent(ciudad),s=slug(term),cs=slug(ciudad);
+  return[
+    {n:"Indeed México",u:`https://mx.indeed.com/jobs?q=${q}&l=${c}&fromage=${h===24?1:3}`},
+    {n:"OCC Mundial",u:`https://www.occ.com.mx/empleos/de-${s}/en-${cs}/`},
+    {n:"Computrabajo",u:`https://mx.computrabajo.com/trabajo-de-${s}-en-${cs}`},
+    {n:"LinkedIn",u:`https://www.linkedin.com/jobs/search/?keywords=${q}&location=${c}&f_TPR=r${h===24?86400:259200}`},
+    {n:"Portal del Empleo",u:"https://www.empleo.gob.mx/"},
+  ];
+}
+function renderBusqueda(){
+  const txt=S.busqueda.trim();
+  const muni=MUNIS.find(m=>norm(m)===norm(txt));
+  const ciudad=muni||S.perfil.municipio.trim()||"Monterrey";
+  const term=(muni?S.perfil.puesto.trim():txt||S.perfil.puesto.trim());
+  $("#bolsasTxt").textContent=term
+    ?`“${term}” en ${ciudad} · últimas ${S.ventana} h`
+    :"Escribe un puesto o completa tu perfil para generar las búsquedas.";
+  $("#bolsasLinks").innerHTML=term
+    ?linksMX(term,ciudad,S.ventana).map(l=>`<a class="btn btn-sm" href="${esc(l.u)}" target="_blank" rel="noopener noreferrer">${esc(l.n)} ${ic("external")}</a>`).join("")
+    :"";
+  $("#bolsasNota").textContent="Indeed y LinkedIn aplican la fecha por URL. En OCC, Computrabajo y el Portal del Empleo, activa el filtro de fecha dentro del sitio.";
 }
 
 /* ===== 5. Explorar ===== */
-const linksBolsas=(texto,ciudad)=>{
-  const q=encodeURIComponent(texto),z=encodeURIComponent(ciudad||""),s=slug(texto);
-  return[
-    {n:"Indeed",u:`https://mx.indeed.com/jobs?q=${q}${ciudad?"&l="+z:""}&fromage=1`},
-    {n:"LinkedIn",u:`https://www.linkedin.com/jobs/search/?keywords=${q}${ciudad?"&location="+z:""}&f_TPR=r86400`},
-    {n:"Computrabajo",u:`https://mx.computrabajo.com/trabajo-de-${s}${ciudad?"-en-"+slug(ciudad):""}`},
-    {n:"OCC Mundial",u:`https://www.occ.com.mx/empleos/de-${s}/${ciudad?"en-"+slug(ciudad)+"/":""}`},
-  ];
-};
-function renderBolsas(){
-  const term=S.busqueda.trim()||S.perfil.puesto.trim();
-  const ciudad=S.perfil.municipio.trim();
-  const txt=$("#bolsasTxt"),cont=$("#bolsas-links");
-  if(!term){
-    txt.textContent="Escribe un puesto en el buscador o completa tu perfil para generar las búsquedas.";
-    cont.innerHTML="";return;
-  }
-  txt.textContent=`“${term}” ${ciudad?"en "+ciudad:"en todo el país"} · últimas 24 h`;
-  cont.innerHTML=linksBolsas(term,ciudad).map(l=>`<a class="btn btn-sm" href="${l.u}" target="_blank" rel="noopener noreferrer">${esc(l.n)} ${ic("external")}</a>`).join("");
-}
-
 function listar(){
   const tok=norm(S.busqueda).split(/\s+/).filter(Boolean);
-  const ahora=Date.now();
-  return todas().filter(j=>{
-    if(S.tipo==="vivas"&&!j.vivo)return false;
-    if(S.tipo==="locales"&&j.vivo)return false;
-    if(S.soloVerif&&!j.verificada)return false;
-    if(S.ocultarViejas&&ahora-j.publicadaEn>48*H)return false;
-    const txt=norm([j.titulo,j.empresa,j.ciudad,j.colonia,...(j.habilidades||[])].join(" "));
+  return S.vacantes.filter(j=>{
+    const pr=j.prestaciones||[];
+    if(S.filtro==="transporte"&&!pr.includes("Transporte"))return false;
+    if(S.filtro==="comedor"&&!pr.includes("Comedor"))return false;
+    if(S.filtro==="vales"&&!pr.includes("Vales"))return false;
+    if(S.filtro==="fijo"&&!/fijo/i.test(j.turno||""))return false;
+    const txt=norm([j.titulo,j.empresa,j.ubicacion,j.parque,j.turno,j.esquema,...pr,...(j.habilidades||[])].join(" "));
     return tok.every(t=>txt.includes(t));
   }).map(j=>({j,c:calc(j,S.perfil)})).sort((a,b)=>b.c.total-a.c.total);
 }
-
-const bar=(l,v)=>`<div><div class="lab" style="display:flex;justify-content:space-between;font-size:12px;color:#475569"><span>${l}</span><span>${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`;
 
 function card(j,c){
   const now=Date.now();
   const aplic=S.apps.some(a=>a.jobId===j.id);
   const lleno=!!(j.cupoTotal&&j.postulados>=j.cupoTotal);
-  const vieja=now-j.publicadaEn>48*H;
-  const tras=c.d===null?(j.remoto?"Remoto":"Traslado no calculado"):c.d<1?"Misma zona":`~${Math.round(c.d/25*60)} min · ${Math.round(c.d)} km`;
-  const sueldo=j.salarioMin?`${money(j.salarioMin)} – ${money(j.salarioMax)} / mes`:(j.sueldoTxt||"Sueldo no publicado");
+  const vieja=now-j.publicadaEn>72*H;
   const cls=c.total>=80?"alto":c.total>=60?"medio":"bajo";
-  const badges=[
-    j.verificada?`<span class="tag t-verde">${ic("shield")} Empresa Verificada Anti-Ghosting</span>`:"",
-    j.vivo?`<span class="tag t-gris">En vivo · ${esc(j.fuente)}</span>`:"",
-  ].join(" ");
-  const respuesta=j.vivo
-    ?`<div class="resp mut">Índice de respuesta: sin dato (publicada en ${esc(j.fuente)})</div>`
-    :`<div class="resp"><b>${j.respuesta}% de respuesta</b> <span class="mut">· Tiempo promedio: ${j.tiempoHoras} hrs</span>${j.penal?`<div style="color:#dc2626;font-size:12px;margin-top:4px">${j.penal} seguimiento(s) sin respuesta a tiempo</div>`:""}</div>`;
-  const cupo=j.cupoTotal?`<div style="margin-top:12px"><p class="xs mut">${j.postulados} postulados de ${j.cupoTotal} lugares disponibles</p><div class="bar"><i style="width:${Math.min(100,j.postulados/j.cupoTotal*100)}%"></i></div></div>`:"";
-  const etiqueta=aplic?"Ya postulado":lleno?"Cupo lleno":(j.vivo?"Postular en 1 clic":"Postular en 1 clic");
+  const pr=(j.prestaciones||[]).map(p=>`<span class="tag t-gris">${esc(p)}</span>`).join("")||'<span class="xs mut">Sin prestaciones listadas</span>';
+  const pct=j.cupoTotal?Math.min(100,j.postulados/j.cupoTotal*100):0;
+  const busq=encodeURIComponent(j.empresa+" opiniones trabajadores");
   return `
   <article class="card ${vieja?"alerta":""}">
     <div class="row">
-      <div><h3>${esc(j.titulo)}</h3><p class="sm mut">${esc(j.empresa)}</p>${badges}</div>
+      <div><h3>${esc(j.titulo)}</h3><p class="sm mut">${esc(j.empresa)}</p>
+        ${j.verificada?`<span class="tag t-verde">${ic("shield")} Empresa verificada</span>`:""}
+        ${j.origen==="ejemplo"?`<span class="tag t-gris">Ejemplo</span>`:""}
+      </div>
       <div class="ring ${cls}"><b>${c.total}%</b><span>compatible</span></div>
     </div>
-    <p class="sueldo">${esc(sueldo)}</p>
-    ${j.extra?`<p class="xs mut">${esc(j.extra)}</p>`:""}
-    <p class="linea">${ic("mapPin")} ${esc(j.ciudad)}${j.colonia?" · "+esc(j.colonia):""} · ${tras}</p>
-    <p class="linea ${vieja?"rojo":""}">${ic("clock")} Publicada ${hace(j.publicadaEn,now)} ${vieja?'<span class="tag t-rojo">Vacante antigua</span>':""}</p>
-    ${respuesta}
-    ${cupo}
-    <button class="btn btn-main" data-act="postular" data-id="${esc(j.id)}" ${aplic||lleno?"disabled":""}>${ic("send")} ${etiqueta}</button>
+    <p class="sueldo">${money(j.sueldoNeto)} <span class="xs mut">netos ${esc(ESQUEMA_TXT[j.esquema]||j.esquema)}</span></p>
+    <p class="linea">${ic("mapPin")} ${esc(j.ubicacion)}${j.parque?" · "+esc(j.parque):""}</p>
+    <p class="linea">${ic("clock")} Turno: ${esc(j.turno)} · Publicada ${hace(j.publicadaEn,now)} ${vieja?'<span class="tag t-rojo">Vacante antigua</span>':""}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${pr}</div>
+    ${j.cupoTotal?`<div style="margin-top:12px"><p class="xs mut">${j.postulados} postulados de ${j.cupoTotal} lugares</p><div class="bar"><i style="width:${pct}%"></i></div></div>`:""}
+    <button class="btn btn-main" data-act="postular" data-id="${esc(j.id)}" ${aplic||lleno?"disabled":""}>${ic("send")} ${aplic?"Ya postulado":lleno?"Cupo lleno":"Postular en 1 clic"}</button>
     <div class="grid2">
-      <button class="btn btn-sm" data-act="det" data-id="${esc(j.id)}">${ic("target")} Compatibilidad</button>
-      <a class="btn btn-sm" href="${j.url?esc(j.url):"#"}" target="_blank" rel="noopener noreferrer" ${j.url?"":'aria-disabled="true"'}>${ic("external")} Ver original</a>
-    </div>
-    <div class="det" id="det-${esc(j.id)}" hidden>
-      ${bar("Puesto",c.puesto)}${bar("Experiencia",c.exp)}${bar("Estudios",c.est)}${bar("Habilidades",c.hab)}${bar("Zona",c.zona)}
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${(j.habilidades||[]).map(h=>`<span class="tag t-gris" style="margin-top:0">${esc(h)}</span>`).join("")}</div>
+      <a class="btn btn-sm" href="https://www.google.com/search?q=${busq}" target="_blank" rel="noopener noreferrer">${ic("search")} Investigar empresa</a>
+      ${j.enlace?`<a class="btn btn-sm" href="${esc(j.enlace)}" target="_blank" rel="noopener noreferrer">${ic("external")} Ver oferta</a>`:`<span class="btn btn-sm" style="color:#94a3b8">Sin enlace</span>`}
     </div>
     ${j.origen==="manual"?`<button class="del" data-act="vac-del" data-id="${esc(j.id)}">${ic("trash")} Eliminar de mi lista</button>`:""}
   </article>`;
 }
 
-function renderEstado(){
-  $("#estadoVivas").textContent=S.vivasEstado||"";
-}
-function renderResultados(){
-  const lista=listar();
-  const n=lista.length;
-  $("#subExplorar").textContent=`${n} vacante${n===1?"":"s"} · ordenadas por compatibilidad real`;
+function renderExplorar(){
+  renderBusqueda();
+  const lista=listar(),n=lista.length;
+  $("#subExplorar").textContent=`${n} vacante${n===1?"":"s"} · ordenadas por compatibilidad`;
   $("#clr").hidden=!S.busqueda;
   $("#resultados").innerHTML=n
     ?lista.map(({j,c})=>card(j,c)).join("")
-    :`<p class="vacio" style="text-align:center;color:#64748b;padding:30px 0;font-size:14px">${S.busqueda?`No hay vacantes que coincidan con “${esc(S.busqueda)}”.`:"No hay vacantes con estos filtros."}</p>`;
-  document.querySelectorAll("[data-act='tipo']").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tipo));
-  document.querySelectorAll("[data-act='filtro'][data-f='verif']").forEach(b=>b.classList.toggle("on",S.soloVerif));
-  document.querySelectorAll("[data-act='filtro'][data-f='viejas']").forEach(b=>b.classList.toggle("on",S.ocultarViejas));
-}
-
-let busqTimer;
-function onBusqueda(){
-  S.busqueda=$("#q").value;
-  renderBolsas();renderResultados();
-  clearTimeout(busqTimer);
-  busqTimer=setTimeout(()=>cargarVivas(false),700);
+    :`<div class="vacio">${ic("search")}<p>${S.busqueda?`Sin resultados para “${esc(S.busqueda)}”.`:"No hay vacantes con estos filtros."}</p></div>`;
+  document.querySelectorAll("[data-act='filtro']").forEach(b=>b.classList.toggle("on",b.dataset.f===S.filtro));
+  document.querySelectorAll("[data-act='ventana']").forEach(b=>b.classList.toggle("on",+b.dataset.v===S.ventana));
 }
 
 function guardarVacante(){
   const v=id=>$("#v-"+id).value.trim();
-  if(!v("titulo")||!v("empresa")||!v("ciudad")){toast("Título, empresa y ciudad son obligatorios");return;}
-  if(!Number(v("min"))){toast("Captura el sueldo mínimo real");return;}
+  if(!v("titulo")||!v("empresa")||!v("ubicacion")){toast("Puesto, empresa y municipio son obligatorios");return;}
+  const neto=Number(v("sueldo"));
+  if(!neto){toast("Captura el sueldo neto");return;}
+  const pres=[...document.querySelectorAll("[data-pres]:checked")].map(x=>x.dataset.pres);
   const j={
-    id:"m"+Date.now(),origen:"manual",vivo:false,
-    titulo:v("titulo"),empresa:v("empresa"),ciudad:v("ciudad"),colonia:v("colonia"),
-    salarioMin:Number(v("min")),salarioMax:Number(v("max"))||Number(v("min")),extra:"",
-    expMin:Number(v("exp"))||0,estudios:$("#v-estudios").value,
-    habilidades:v("hab").split(",").map(s=>s.trim()).filter(Boolean),
-    cupoTotal:Math.max(1,Number(v("cupo"))||1),postulados:0,respuesta:null,tiempoHoras:null,
-    verificada:false,penal:0,publicadaEn:Date.now(),fuente:"Manual"
+    id:"m"+Date.now(),origen:"manual",
+    titulo:v("titulo"),empresa:v("empresa"),ubicacion:v("ubicacion"),parque:v("parque"),
+    sueldoNeto:neto,esquema:$("#v-esquema").value,turno:$("#v-turno").value,prestaciones:pres,
+    habilidades:[],expMin:0,cupoTotal:10,postulados:0,verificada:false,
+    telefono:waNum(v("telefono"))?v("telefono").replace(/\D/g,""):"",
+    correo:v("correo"),enlace:enlaceOk(v("enlace")),publicadaEn:Date.now()
   };
   S.vacantes.unshift(j);lset(KEY.vacantes,S.vacantes);
-  ["titulo","empresa","ciudad","colonia","min","max","hab"].forEach(id=>$("#v-"+id).value="");
+  ["titulo","empresa","ubicacion","parque","sueldo","telefono","correo","enlace"].forEach(id=>$("#v-"+id).value="");
+  document.querySelectorAll("[data-pres]").forEach(x=>x.checked=false);
   $("#formVac").hidden=true;
-  toast("Vacante agregada a tu lista");renderResultados();
+  toast("Vacante guardada");renderExplorar();
 }
 
-/* ===== 6. Postulaciones y CV ===== */
-function postular(id){
-  const j=todas().find(x=>x.id===id);
-  if(!j)return;
-  if(S.apps.some(a=>a.jobId===id))return;
-  if(j.cupoTotal&&j.postulados>=j.cupoTotal){toast("Cupo lleno");return;}
+/* ===== 6. Postular: mensaje + CV por WhatsApp o correo ===== */
+function mensajeBase(j,adjunto){
+  const p=S.perfil;
+  const cv=adjunto&&S.cv?` Adjunto mi CV (${S.cv.nombre}).`:(S.cv?" Tengo mi CV listo y lo envío si lo necesitan.":"");
+  return `Hola, buenas tardes. Me interesa la vacante de ${j.titulo}${j.ubicacion?" en "+j.ubicacion:""} en ${j.empresa}.${p.nombre?" Soy "+p.nombre+".":""}${p.anos?" Tengo "+p.anos+" año(s) de experiencia.":""}${cv} ¿Me podrían confirmar los siguientes pasos? Quedo atento. Gracias.`;
+}
+
+function abrirPostular(id){S.modal=id;renderModal();}
+function cerrarModal(){S.modal=null;renderModal();}
+
+function renderModal(){
+  const box=$("#modal");
+  const j=S.vacantes.find(x=>x.id===S.modal);
+  if(!j){box.hidden=true;box.innerHTML="";return;}
+  const tel=waNum(j.telefono);
+  const tieneCV=!!(S.cv&&S.cv.contenido);
+  box.hidden=false;
+  box.innerHTML=`
+  <div style="position:absolute;inset:0" data-act="modal-fondo"></div>
+  <div class="sheet" style="position:relative">
+    <div class="row"><div><h3>Postular a ${esc(j.titulo)}</h3><p class="sm mut">${esc(j.empresa)}</p></div>
+      <button class="btn btn-sm" style="min-width:44px" data-act="modal-cerrar" aria-label="Cerrar">${ic("x")}</button></div>
+    <div class="resp">
+      ${S.cv?`CV seleccionado: <b>${esc(S.cv.nombre)}</b>`:`<b>No tienes CV guardado.</b> Súbelo en Mi Perfil.`}
+      <div class="xs mut" style="margin-top:4px">Contacto del reclutador: ${tel?"WhatsApp +"+esc(tel):"sin WhatsApp registrado"}${j.correo?" · "+esc(j.correo):""}</div>
+    </div>
+    <label class="xs" style="font-weight:700">Mensaje (puedes editarlo)</label>
+    <textarea id="msgPost" rows="7">${esc(mensajeBase(j,tieneCV))}</textarea>
+    ${tieneCV?`<button class="btn btn-verde" data-act="share-cv">${ic("send")} Enviar con CV adjunto (teléfono)</button>`:""}
+    ${tel?`<button class="btn btn-wa" data-act="post-wa">${ic("message")} Abrir WhatsApp del reclutador</button>`:""}
+    ${j.correo?`<button class="btn btn-oscuro" data-act="post-mail">${ic("mail")} Abrir correo</button>`:""}
+    <button class="btn" data-act="post-solo">Solo registrar postulación</button>
+    ${tieneCV?`<button class="btn btn-sm" data-act="cv-descargar">${ic("download")} Descargar mi CV para adjuntarlo</button>`:""}
+    <p class="xs mut">Por seguridad del navegador, WhatsApp y el correo no adjuntan el archivo solo. “Enviar con CV adjunto” usa el menú de compartir de tu teléfono para adjuntarlo; si no está disponible, adjúntalo manualmente.</p>
+  </div>`;
+}
+
+function registrar(j,canal,mensaje,adjunto){
+  if(S.apps.some(a=>a.jobId===j.id)){toast("Ya te postulaste a esta vacante");return false;}
   S.apps.unshift({
     id:"a"+Date.now(),jobId:j.id,
-    job:{titulo:j.titulo,empresa:j.empresa,ciudad:j.ciudad,url:j.url||"",fuente:j.fuente||"EmpleoClaro"},
-    fecha:Date.now(),cvAbierto:null,evaluacion:null,decision:null,resultado:null,motivo:"",penalizado:false,
-    cvNombre:S.cv?S.cv.nombre:null
+    job:{titulo:j.titulo,empresa:j.empresa,ubicacion:j.ubicacion,telefono:j.telefono||"",correo:j.correo||"",enlace:j.enlace||""},
+    fecha:Date.now(),canal,
+    cvNombre:S.cv?S.cv.nombre:null,cvAdjunto:!!adjunto&&!!S.cv,
+    cvAbierto:null,evaluacion:null,decision:null,resultado:null,motivo:"",penalizado:false,seguimientos:[]
   });
   lset(KEY.postulaciones,S.apps);
-  if(!j.vivo){
-    const loc=S.vacantes.find(v=>v.id===j.id);
-    if(loc){loc.postulados=Math.min(loc.cupoTotal,loc.postulados+1);lset(KEY.vacantes,S.vacantes);}
-  }
-  if(j.vivo&&j.url)window.open(j.url,"_blank","noopener");
-  toast(S.cv?`¡Postulación enviada con tu CV “${S.cv.nombre}”!`:"¡Postulación enviada sin CV! Súbelo en Mi Perfil.");
-  renderResultados();renderBadge();
+  const loc=S.vacantes.find(v=>v.id===j.id);
+  if(loc){loc.postulados=Math.min(loc.cupoTotal||1,(loc.postulados||0)+1);lset(KEY.vacantes,S.vacantes);}
+  renderBadge();
+  return true;
 }
 
-const msgSeg=a=>{
-  const cvTxt=a.cvNombre?` Mi CV (${a.cvNombre}) quedó adjunto a mi postulación; si lo necesitan de nuevo, con gusto lo reenvío.`:"";
-  return`Hola, buenos días. Me postulé el ${fmtF(a.fecha)} a la vacante de ${a.job.titulo} en ${a.job.empresa} y aún no tengo respuesta.${cvTxt} Sigo muy interesado/a y quedo a disposición para una entrevista. ¿Me podrían compartir el estatus de mi postulación? Gracias de antemano.`;
-};
+async function compartirConCV(){
+  const j=S.vacantes.find(x=>x.id===S.modal);
+  if(!j)return;
+  if(!S.cv||!S.cv.contenido){toast("Sube tu CV primero");return;}
+  const txt=$("#msgPost").value;
+  try{
+    const blob=await (await fetch(S.cv.contenido)).blob();
+    const file=new File([blob],S.cv.nombre,{type:blob.type||"application/pdf"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],text:txt,title:"Postulación: "+j.titulo});
+      if(registrar(j,"compartir",txt,true)){toast("Postulación registrada con tu CV");cerrarModal();render();}
+    }else{
+      toast("Este navegador no permite adjuntar desde aquí. Usa WhatsApp o correo y adjunta el CV manualmente.");
+    }
+  }catch(e){
+    if(e.name!=="AbortError")toast("No se pudo compartir el CV");
+  }
+}
+
+function postularWA(){
+  const j=S.vacantes.find(x=>x.id===S.modal);if(!j)return;
+  const t=$("#msgPost").value,tel=waNum(j.telefono);
+  if(!tel){toast("Este reclutador no tiene WhatsApp registrado");return;}
+  window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(t),"_blank","noopener");
+  if(registrar(j,"whatsapp",t,false)){toast("Recuerda adjuntar tu CV en el chat");cerrarModal();render();}
+}
+function postularMail(){
+  const j=S.vacantes.find(x=>x.id===S.modal);if(!j)return;
+  const t=$("#msgPost").value;
+  window.location.href="mailto:"+j.correo+"?subject="+encodeURIComponent("Postulación: "+j.titulo)+"&body="+encodeURIComponent(t);
+  if(registrar(j,"correo",t,false)){toast("Recuerda adjuntar tu CV al correo");cerrarModal();render();}
+}
+function postularSolo(){
+  const j=S.vacantes.find(x=>x.id===S.modal);if(!j)return;
+  if(registrar(j,"registro",$("#msgPost").value,false)){toast("Postulación registrada");cerrarModal();render();}
+}
+
+/* ===== 7. Postulaciones, reloj de 72 h y seguimiento ===== */
+function msgSeg(a){
+  const j=a.job||{};
+  const cv=a.cvNombre?` Mi CV (${a.cvNombre}) ${a.cvAdjunto?"quedó adjunto a mi postulación":"está disponible y lo reenvío si lo necesitan"}.`:"";
+  return `Hola, buenas tardes. Me postulé el ${fmtF(a.fecha)} a la vacante de ${j.titulo} en ${j.empresa} y aún no tengo respuesta.${cv} Sigo muy interesado/a y quedo a disposición para una entrevista. ¿Me podrían compartir el estatus de mi postulación? Gracias de antemano.`;
+}
 
 function appCard(a,now){
+  const j=a.job||{};
   const sin=vencida(a,now);
   const movida=!!(a.cvAbierto||a.evaluacion||a.decision);
-  const motivos=["Se cubrió la vacante",`Perfil con mayor experiencia en ${a.job.titulo}`,"Requisitos de estudios no cubiertos"];
+  const activa=!movida&&!a.resultado;
+  const motivos=["Se cubrió la vacante",`Perfil con mayor experiencia en ${j.titulo||"el puesto"}`,"Requisitos de estudios no cubiertos"];
   const estado=a.resultado==="contratado"?["Contratado","e-verde"]
     :a.resultado==="rechazado"?["No seleccionado","e-gris"]
     :sin?["Sin respuesta a tiempo","e-rojo"]
     :movida?["En proceso","e-azul"]:["Esperando movimiento","e-ambar"];
   const pasos=[["Postulación enviada",a.fecha],["CV abierto por reclutador",a.cvAbierto],["En evaluación / Entrevista",a.evaluacion],["Decisión final",a.decision]];
-  const pct=Math.min(100,(now-a.fecha)/SLA*100);
-  const activa=!movida&&!a.resultado;
-
+  const tel=waNum(j.telefono);
+  const cvTxt=a.cvNombre
+    ?(a.cvAdjunto?`CV enviado: <b>${esc(a.cvNombre)}</b>`:`CV: <b>${esc(a.cvNombre)}</b> · no confirmado como adjunto`)
+    :"Sin CV adjunto";
+  const seg=a.seguimientos||[];
   return `
   <article class="card ${sin?"alerta":""}">
     <div class="row">
-      <div style="min-width:0"><h3>${esc(a.job.titulo)}</h3><p class="sm mut">${esc(a.job.empresa)}</p></div>
+      <div style="min-width:0"><h3>${esc(j.titulo||"Vacante")}</h3><p class="sm mut">${esc(j.empresa||"")}</p></div>
       <span class="estado-tag ${estado[1]}">${estado[0]}</span>
     </div>
-    <p class="linea">${ic("file")} ${a.cvNombre?`CV adjunto: <b>${esc(a.cvNombre)}</b>`:"Sin CV adjunto · súbelo en Mi Perfil"}</p>
-    ${activa?`
-      <div class="timer">${ic("timer")} Garantía de 72 h: ${restante(a.fecha+SLA-now)} restantes</div>
-      <div class="bar ${sin?"rojo":"naranja"}"><i style="width:${pct}%"></i></div>`:""}
+    <p class="linea">${ic("file")} ${cvTxt}</p>
+    ${activa?`<div class="timer">${ic("timer")} Garantía de 72 h: <span data-fin="${a.fecha+SLA}">${restante(a.fecha+SLA-now)}</span> restantes</div>
+      <div class="bar ${sin?"rojo":"naranja"}"><i style="width:${Math.min(100,(now-a.fecha)/SLA*100)}%"></i></div>`:""}
     <ol class="timeline">
       ${pasos.map((p,i)=>`
         <li>
@@ -608,23 +622,24 @@ function appCard(a,now){
           <div class="paso ${p[1]?"":"pend"}"><b>${p[0]}</b><span>${p[1]?fmtF(p[1]):"Pendiente"}</span></div>
         </li>`).join("")}
     </ol>
+    ${seg.length?`<p class="xs mut">Seguimientos enviados: ${seg.length} · último ${fmtF(seg[seg.length-1])}</p>`:""}
     ${a.resultado==="rechazado"&&a.motivo?`<p class="motivo"><b>Motivo:</b> ${esc(a.motivo)}</p>`:""}
-    ${a.penalizado?`<p class="aviso">${ic("alert")} La empresa no respondió en 72 h. Su calificación de transparencia bajó.</p>`:""}
+    ${a.penalizado?`<p class="aviso">${ic("alert")} La empresa no dio movimiento en 72 h.</p>`:""}
     ${sin?`
       <button class="btn btn-rojo btn-main" style="margin-top:12px" data-act="seg" data-id="${a.id}">${ic("message")} Enviar seguimiento directo</button>
       ${S.seg[a.id]?`
         <div class="seg-box">
           <textarea id="msg-${a.id}" rows="6">${esc(msgSeg(a))}</textarea>
-          <div class="grid3" style="margin-top:8px">
+          <div class="grid3">
             <button class="btn btn-sm" data-act="copiar" data-id="${a.id}">${ic("copy")} Copiar</button>
-            <button class="btn btn-sm btn-wa" data-act="wa" data-id="${a.id}">${ic("message")} WhatsApp</button>
-            <button class="btn btn-sm btn-oscuro" data-act="correo" data-id="${a.id}" data-titulo="${esc(a.job.titulo)}">${ic("mail")} Correo</button>
+            ${tel?`<button class="btn btn-sm btn-wa" data-act="wa-seg" data-id="${a.id}">${ic("message")} WhatsApp</button>`:`<span></span>`}
+            ${j.correo?`<button class="btn btn-sm btn-oscuro" data-act="mail-seg" data-id="${a.id}">${ic("mail")} Correo</button>`:`<span></span>`}
           </div>
         </div>`:""}`:""}
     ${!a.resultado?`
       <div class="demo">
-        <small>Modo demo</small>
-        ${!movida?`<button class="btn" data-act="sim" data-id="${a.id}" data-paso="sla">Simular +72 h sin movimiento</button>`:""}
+        <small>Modo demo (simula respuestas de la empresa)</small>
+        ${!movida?`<button class="btn" data-act="sim" data-id="${a.id}" data-paso="sla">Simular: +72 h sin movimiento</button>`:""}
         ${!a.cvAbierto?`<button class="btn" data-act="sim" data-id="${a.id}" data-paso="cv">Simular: reclutador abrió el CV</button>`:""}
         ${a.cvAbierto&&!a.evaluacion?`<button class="btn" data-act="sim" data-id="${a.id}" data-paso="entrevista">Simular: pasó a entrevista</button>`:""}
         ${a.evaluacion&&!a.decision?`
@@ -649,6 +664,7 @@ function renderRastreo(){
   $("#listaApps").innerHTML=lista.length
     ?lista.map(a=>appCard(a,now)).join("")
     :`<div class="vacio">${ic("send")}<p>Aún no te has postulado a ninguna vacante.</p><button class="btn btn-main" style="margin-top:0;width:auto;padding:0 20px" data-act="tab" data-v="explorar">Explorar vacantes</button></div>`;
+  $("#checklist").innerHTML=CHECK.map(([k,l])=>`<label class="chk"><input type="checkbox" data-check="${k}" ${S.perfil.checklist[k]?"checked":""}> ${esc(l)}</label>`).join("");
 }
 
 function renderBadge(){
@@ -662,10 +678,7 @@ function simular(id,paso){
   if(paso==="cv")a.cvAbierto=now;
   if(paso==="entrevista")a.evaluacion=now;
   if(paso==="contratado"){a.decision=now;a.resultado="contratado";}
-  if(paso==="rechazado"){
-    const sel=$("#mot-"+id);
-    a.decision=now;a.resultado="rechazado";a.motivo=sel?sel.value:"";
-  }
+  if(paso==="rechazado"){const sel=$("#mot-"+id);a.decision=now;a.resultado="rechazado";a.motivo=sel?sel.value:"";}
   lset(KEY.postulaciones,S.apps);
   renderRastreo();
 }
@@ -673,30 +686,29 @@ function simular(id,paso){
 function penalizar(){
   let cambio=false;
   S.apps.forEach(a=>{
-    if(!a.penalizado&&vencida(a,S.now)){
-      a.penalizado=true;cambio=true;
-      const loc=S.vacantes.find(v=>v.id===a.jobId);
-      if(loc){loc.respuesta=Math.max(0,(loc.respuesta??0)-2);loc.penal=(loc.penal||0)+1;lset(KEY.vacantes,S.vacantes);}
-    }
+    if(!a.penalizado&&vencida(a,Date.now())){a.penalizado=true;cambio=true;}
   });
   if(cambio)lset(KEY.postulaciones,S.apps);
+  return cambio;
 }
 
-/* ----- CV ----- */
+function registrarSeguimiento(id){
+  const a=S.apps.find(x=>x.id===id);if(!a)return;
+  a.seguimientos=(a.seguimientos||[]).concat(Date.now());
+  lset(KEY.postulaciones,S.apps);
+}
+
+/* ===== 8. CV: subir, descargar, cambiar, quitar, generar ===== */
 function renderCV(){
-  const cv=S.cv;
-  const cont=$("#cvCard");
+  const cv=S.cv,cont=$("#cvCard");
   if(!cv){
     cont.innerHTML=`
-      <p class="sm mut" style="margin-top:8px">Sube tu CV en PDF o Word. Se adjuntará automáticamente a tus postulaciones.</p>
+      <p class="sm mut" style="margin-top:8px">Sube tu CV en PDF o Word. Se guarda en tu dispositivo y se adjunta a tus postulaciones.</p>
       <button class="btn btn-main" style="margin-top:12px" data-act="cv-subir">${ic("upload")} Subir CV (.pdf, .doc, .docx)</button>`;
     return;
   }
   cont.innerHTML=`
-    <div class="cvbox">
-      ${ic("file")}
-      <div style="min-width:0"><b>${esc(cv.nombre)}</b><span class="xs mut">${cv.kb} KB · subido ${fmtF(cv.fecha)}</span></div>
-    </div>
+    <div class="cvbox">${ic("file")}<div style="min-width:0"><b>${esc(cv.nombre)}</b><span class="xs mut">${cv.kb} KB · subido ${fmtF(cv.fecha)}</span></div></div>
     ${!cv.contenido?`<p class="warn-box">Este archivo pesa más de 2.5 MB: solo se guardó su referencia y no se puede descargar desde la app.</p>`:""}
     <div class="cvgrid">
       <button class="btn btn-sm btn-oscuro" data-act="cv-descargar" ${cv.contenido?"":"disabled"}>${ic("download")} Descargar</button>
@@ -710,7 +722,7 @@ function renderCV(){
 
 function subirCV(file){
   const ext=(file.name.split(".").pop()||"").toLowerCase();
-  if(!["pdf","doc","docx"].includes(ext)){toast("Solo se aceptan archivos PDF o Word (.pdf, .doc, .docx)");return;}
+  if(!["pdf","doc","docx"].includes(ext)){toast("Solo PDF o Word (.pdf, .doc, .docx)");return;}
   if(!file.size){toast("El archivo está vacío");return;}
   const meta={nombre:file.name,kb:Math.round(file.size/1024),fecha:Date.now()};
   const guardar=obj=>{
@@ -732,12 +744,36 @@ function descargarCV(){
   document.body.appendChild(a);a.click();a.remove();
 }
 
-/* ===== 7. Acciones, navegación y render ===== */
+function quitarCV(){
+  S.cv=null;S.confirmQuitar=false;
+  try{localStorage.removeItem(KEY.cv);}catch(e){}
+  renderCV();
+  toast("CV eliminado. Tus postulaciones anteriores conservan su registro.");
+}
+
+function generarCV(){
+  const p=S.perfil;
+  if(!p.nombre){toast("Escribe tu nombre en Mi Perfil primero");return;}
+  const hab=(p.habilidades||"").split(",").map(s=>s.trim()).filter(Boolean);
+  $("#cvPrint").innerHTML=`
+    <h1>${esc(p.nombre)}</h1>
+    <p>${esc(p.puesto||"")}${p.municipio?" · "+esc(p.municipio):""}</p>
+    <p>${esc(p.telefono||"")}${p.correo?" · "+esc(p.correo):""}</p>
+    <h2>Perfil</h2>
+    <p>${esc(p.anos||0)} año(s) de experiencia. Estudios: ${esc(p.estudios)}.</p>
+    <h2>Experiencia laboral</h2>
+    <p style="white-space:pre-line">${esc(p.experiencia||"")}</p>
+    <h2>Habilidades</h2>
+    <ul>${hab.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`;
+  window.print();
+}
+
+/* ===== 9. Acciones, navegación y render ===== */
 function copiarTexto(t){
+  const ok=()=>toast("Mensaje copiado");
   if(navigator.clipboard&&navigator.clipboard.writeText){
-    return navigator.clipboard.writeText(t).then(()=>toast("Mensaje copiado")).catch(()=>fallbackCopiar(t));
-  }
-  fallbackCopiar(t);
+    navigator.clipboard.writeText(t).then(ok).catch(()=>fallbackCopiar(t));
+  }else fallbackCopiar(t);
 }
 function fallbackCopiar(t){
   const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
@@ -748,29 +784,31 @@ function fallbackCopiar(t){
 function act(a,d){
   switch(a){
     case "tab": S.tab=d.v; render(); break;
-    case "postular": postular(d.id); break;
-    case "det": { const el=document.getElementById("det-"+d.id); if(el) el.hidden=!el.hidden; break; }
-    case "limpiar": S.busqueda=""; $("#q").value=""; $("#q").focus(); onBusqueda(); break;
-    case "tipo": S.tipo=d.v; renderResultados(); break;
-    case "filtro":
-      if(d.f==="verif")S.soloVerif=!S.soloVerif;
-      if(d.f==="viejas")S.ocultarViejas=!S.ocultarViejas;
-      renderResultados(); break;
+    case "limpiar": S.busqueda=""; $("#q").value=""; renderExplorar(); $("#q").focus(); break;
+    case "ventana": S.ventana=+d.v; renderExplorar(); break;
+    case "filtro": S.filtro=d.f; renderExplorar(); break;
     case "vac-form": $("#formVac").hidden=!$("#formVac").hidden; break;
     case "vac-guardar": guardarVacante(); break;
     case "vac-del":
       S.vacantes=S.vacantes.filter(j=>j.id!==d.id);
-      lset(KEY.vacantes,S.vacantes);renderResultados();toast("Vacante eliminada");break;
+      lset(KEY.vacantes,S.vacantes);renderExplorar();toast("Vacante eliminada");break;
+    case "postular": abrirPostular(d.id); break;
+    case "modal-cerrar": cerrarModal(); break;
+    case "modal-fondo": if(d.modalFondo===undefined)cerrarModal(); break;
+    case "share-cv": compartirConCV(); break;
+    case "post-wa": postularWA(); break;
+    case "post-mail": postularMail(); break;
+    case "post-solo": postularSolo(); break;
     case "seg": S.seg[d.id]=!S.seg[d.id]; renderRastreo(); break;
-    case "copiar": { const t=document.getElementById("msg-"+d.id); if(t) copiarTexto(t.value); break; }
-    case "wa": {
-      const t=document.getElementById("msg-"+d.id);
-      if(t) window.open("https://wa.me/?text="+encodeURIComponent(t.value),"_blank","noopener");
+    case "copiar": { const t=document.getElementById("msg-"+d.id); if(t)copiarTexto(t.value); break; }
+    case "wa-seg": {
+      const a=S.apps.find(x=>x.id===d.id),t=document.getElementById("msg-"+d.id);
+      if(a&&t){window.open("https://wa.me/"+waNum(a.job.telefono)+"?text="+encodeURIComponent(t.value),"_blank","noopener");registrarSeguimiento(d.id);toast("Seguimiento registrado");renderRastreo();}
       break;
     }
-    case "correo": {
-      const t=document.getElementById("msg-"+d.id);
-      if(t) window.location.href="mailto:?subject="+encodeURIComponent("Seguimiento: "+d.titulo)+"&body="+encodeURIComponent(t.value);
+    case "mail-seg": {
+      const a=S.apps.find(x=>x.id===d.id),t=document.getElementById("msg-"+d.id);
+      if(a&&t){window.location.href="mailto:"+a.job.correo+"?subject="+encodeURIComponent("Seguimiento: "+a.job.titulo)+"&body="+encodeURIComponent(t.value);registrarSeguimiento(d.id);toast("Seguimiento registrado");renderRastreo();}
       break;
     }
     case "sim": simular(d.id,d.paso); break;
@@ -778,84 +816,83 @@ function act(a,d){
     case "cv-descargar": descargarCV(); break;
     case "cv-quitar": S.confirmQuitar=true; renderCV(); break;
     case "cv-cancelar": S.confirmQuitar=false; renderCV(); break;
-    case "cv-quitar-ok":
-      S.cv=null; S.confirmQuitar=false;
-      try{localStorage.removeItem(KEY.cv);}catch(e){}
-      renderCV(); renderRastreo(); toast("CV eliminado. Tus postulaciones anteriores conservan su registro.");
-      break;
+    case "cv-quitar-ok": quitarCV(); break;
+    case "cv-rapido": generarCV(); break;
   }
 }
 
-function renderPct(){
+function renderPerfilPct(){
   const p=S.perfil;
-  const campos=[p.puesto,Number(p.anos)>0?"x":"",p.estudios,p.habilidades,Number(p.expectativa)>0?"x":"",p.municipio];
+  const campos=[p.nombre,p.telefono,p.puesto,Number(p.anos)>0?"x":"",p.habilidades,p.municipio,p.experiencia];
   const pct=Math.round(100*campos.filter(Boolean).length/campos.length);
   $("#pctTxt").textContent=pct+"%";$("#pctBar").style.width=pct+"%";
 }
 
 function render(){
   ["explorar","rastreo","perfil"].forEach(t=>$("#v-"+t).hidden=t!==S.tab);
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tab));
+  document.querySelectorAll("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===S.tab));
   renderBadge();
-  if(S.tab==="explorar"){renderBolsas();renderResultados();renderEstado();}
+  if(S.tab==="explorar")renderExplorar();
   if(S.tab==="rastreo")renderRastreo();
-  if(S.tab==="perfil"){renderPct();renderCV();}
+  if(S.tab==="perfil"){renderPerfilPct();renderCV();}
 }
 
-function penalizarYRefrescar(){
+function tick(){
   S.now=Date.now();
-  penalizar();
-  if(S.tab==="rastreo")renderRastreo();
+  const cambio=penalizar();
+  if(cambio&&S.tab==="rastreo"){renderRastreo();return;}
+  document.querySelectorAll("[data-fin]").forEach(el=>{el.textContent=restante(+el.dataset.fin-Date.now());});
 }
 
 function init(){
-  // Rellena zonas en datalist
-  $("#zonas").innerHTML=Object.keys(ZONAS).map(z=>`<option value="${esc(z)}">`).join("");
-  // Rellena el formulario de perfil
-  document.querySelectorAll("[data-campo]").forEach(el=>{
-    const k=el.dataset.campo;
-    el.value=S.perfil[k]??"";
-    if(k==="maxKm")$("#kmTxt").textContent=S.perfil.maxKm;
-  });
+  $("#zonas").innerHTML=MUNIS.map(z=>`<option value="${esc(z)}">`).join("");
+  document.querySelectorAll("[data-campo]").forEach(el=>{el.value=S.perfil[el.dataset.campo]??"";});
 
-  // Eventos globales
   document.addEventListener("click",e=>{
     const t=e.target.closest("[data-act]");
     if(!t)return;
+    if(t.dataset.act==="modal-fondo"){ if(e.target===t)cerrarModal(); return; }
     if(t.tagName==="A"&&t.getAttribute("aria-disabled")==="true"){e.preventDefault();return;}
     act(t.dataset.act,t.dataset);
   });
-  $("#q").addEventListener("input",onBusqueda);
+
+  let busqT;
+  $("#q").addEventListener("input",()=>{
+    S.busqueda=$("#q").value;
+    renderExplorar();
+  });
+
   $("#cvInput").addEventListener("change",e=>{
     const f=e.target.files&&e.target.files[0];
     e.target.value="";
     if(f)subirCV(f);
   });
-  document.addEventListener("input",e=>{
-    const k=e.target.dataset&&e.target.dataset.campo;
-    if(!k)return;
-    S.perfil[k]=k==="maxKm"?Number(e.target.value):e.target.value;
-    if(k==="maxKm")$("#kmTxt").textContent=S.perfil.maxKm;
+
+  const guardarCampo=(el)=>{
+    const k=el.dataset.campo;
+    S.perfil[k]=el.value;
     lset(KEY.perfil,S.perfil);
-    renderPct();
-    if(S.tab==="explorar")renderResultados();
+    renderPerfilPct();
+  };
+  document.addEventListener("input",e=>{
+    if(e.target.dataset&&e.target.dataset.campo)guardarCampo(e.target);
   });
   document.addEventListener("change",e=>{
-    const k=e.target.dataset&&e.target.dataset.campo;
-    if(k){S.perfil[k]=e.target.value;lset(KEY.perfil,S.perfil);renderPct();if(S.tab==="explorar")renderResultados();}
+    if(e.target.dataset&&e.target.dataset.campo)guardarCampo(e.target);
+    if(e.target.dataset&&e.target.dataset.check){
+      S.perfil.checklist[e.target.dataset.check]=e.target.checked;
+      lset(KEY.perfil,S.perfil);
+    }
   });
 
-  // Penalizaciones y reloj cada 30 s
   penalizar();
-  setInterval(penalizarYRefrescar,30000);
-
+  setInterval(tick,30000);
   render();
-  cargarVivas(false);
 }
 
 init();
-} catch(err){
-  mostrarError(err && err.message ? err.message : String(err));
+}catch(err){
+  mostrarError(err&&err.message?err.message:String(err));
 }
 </script>
 </body>
